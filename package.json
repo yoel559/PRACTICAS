@@ -1,0 +1,66 @@
+{
+  "name": "gps-tracker-mvp",
+  "version": "1.0.0",
+  "description": "Sistema de rastreo GPS ST906L - MVP",
+  "main": "server/mvp-server.js",
+  "scripts": {
+    "start": "node server/simple-server.js",
+    "dev": "nodemon server/simple-server.js",
+    "mvp": "node server/mvp-server.js",
+    "setup": "node server/mvp-db-setup.js",
+    "test": "node test-st906l.js",
+    "tcp": "node server/mvp-tcp-server.js",
+    "parser": "node server/mvp-parser.js",
+    "commands": "node server/mvp-commands.js",
+    "geofence": "node server/mvp-geofence.js",
+    "install-deps": "npm install",
+    "clean": "rm -rf node_modules package-lock.json",
+    "logs": "tail -f logs/gps-messages.log",
+    "status": "curl http://localhost:3000/api/health",
+    "stats": "curl http://localhost:3000/api/stats"
+  },
+  "keywords": [
+    "gps",
+    "tracking",
+    "st906l",
+    "gps-tracker",
+    "mvp",
+    "real-time",
+    "geofence",
+    "sms-commands"
+  ],
+  "author": "GPS Tracker Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.0",
+    "cors": "^2.8.5",
+    "moment": "^2.29.4",
+    "twilio": "^4.19.0",
+    "socket.io": "^4.7.2",
+    "joi": "^17.9.2",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "winston": "^3.10.0",
+    "prom-client": "^15.0.0",
+    "mqtt": "^5.1.0",
+    "firebase-admin": "^11.10.1",
+    "nodemailer": "^6.9.4",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gps-tracker/st906l-mvp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gps-tracker/st906l-mvp/issues"
+  },
+  "homepage": "https://github.com/gps-tracker/st906l-mvp#readme"
+}
